@@ -1,0 +1,175 @@
+:root {
+  --bg-color: #ffffff; /* Pure White Diagram Background */
+  --ink-black: #000000;
+  --faded-ink: #888888;
+  --node-highlight: #ff3b30; /* Reference dot colors */
+  --accent-cyan: #007aff;
+  --accent-green: #34c759;
+  --accent-yellow: #ffcc00;
+  
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--ink-black);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* 점묘 질감 및 노이즈 제거 */
+.noise-overlay {
+  display: none !important;
+}
+
+#canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.ui-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* UI 레이어 자체는 통과 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem;
+}
+
+header {
+  pointer-events: auto; /* 헤더는 상호작용 가능 */
+}
+
+.guild-metadata {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2rem;
+  color: var(--faded-ink);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.system-status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-top: 1rem;
+}
+
+#status-text {
+  color: #fff;
+  background: var(--ink-black);
+  padding: 0.2rem 0.6rem;
+  font-weight: 400;
+}
+
+.narrative-bg {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  transform: translateY(-50%);
+  width: 280px;
+  pointer-events: none;
+  text-align: left;
+}
+
+#narrative-text {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--faded-ink);
+  word-break: keep-all;
+}
+
+footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  pointer-events: none;
+}
+
+.controls {
+  pointer-events: auto; /* 중요: 슬라이더 조작 가능하게 함 */
+  width: 450px;
+  background: rgba(255,255,255,0.9);
+  padding: 1.5rem;
+  border: 1px solid #000;
+}
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-black);
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+/* 커스텀 B&W 슬라이더 디자인 */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #000;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 50px;
+  height: 14px;
+  background: var(--ink-black);
+  border: 1px solid #fff;
+  border-radius: 0;
+  cursor: ew-resize;
+  transition: all 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  height: 18px;
+  background: #333;
+}
+
+.emblem-desc {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-align: center;
+  color: var(--faded-ink);
+  letter-spacing: 0.05rem;
+  margin-top: 1rem;
+}

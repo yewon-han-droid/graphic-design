@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ether Guild - Energy Diagram System</title>
+    <meta name="description" content="Technical diagram of value translation in the Ether Continent. Mapping existence to exchange.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Modernist Sans and Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <div class="ui-layer">
+        <header>
+            <div class="guild-metadata">GUILD_TECHNICAL_CHART / No. 894-A</div>
+            <h1>ENERGY_DIAGRAM_CORE</h1>
+            <div class="system-status">FLOW_STATE: <span id="status-text">STABLE</span></div>
+        </header>
+
+        <section class="narrative-bg">
+            <p id="narrative-text">
+                [SYSTEM NOTE]<br>
+                에테르 대륙은 “모든 것이 거래되는 세계”라는 단 하나의 원리로 작동한다. 
+                물질적 재화뿐만 아니라 감정, 기억, 수명, 신앙까지 모두 가격이 매겨지고 거래의 대상이 된다.<br><br>
+                이 도표는 거래(Exchange)가 어떻게 존재의 밀도(Density)와 에너지(Energy)로 변환되는지를 보여준다.
+            </p>
+        </section>
+
+        <footer>
+            <div class="controls">
+                <div class="slider-group">
+                    <label for="trade-volume">AXIAL_TRANSACTION_LEVER</label>
+                    <input type="range" id="trade-volume" min="0" max="100" value="30">
+                </div>
+            </div>
+            <div class="emblem-desc">
+                / TOTALITARIAN_MARKET_AXIS / <br>
+                "모든 것이 가격을 갖는 순간, 존재는 데이터로 환원된다."
+            </div>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
